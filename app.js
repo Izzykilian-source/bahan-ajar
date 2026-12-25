@@ -423,7 +423,7 @@ view.addEventListener('touchend', e => { if (!sw) return; const d = e.changedTou
 const fit = () => {
   const port = matchMedia('(orientation:portrait) and (max-width:900px)').matches;
   const W = Math.max(200, ($('main').clientWidth || innerWidth) - (port ? 20 : 0));
-  const H = Math.max(150, ($('main').clientHeight || innerHeight) - (port ? 84 : 0));
+  const H = Math.max(150, ($('main').clientHeight || innerHeight) - (port ? 24 : 0));
   k = Math.min(W / 2000, H / 1125);
   view.style.width = 2000 * k + 'px'; view.style.height = 1125 * k + 'px'; stage.style.transform = `scale(${k})`;
 };
