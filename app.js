@@ -387,9 +387,13 @@ function bar() {
   $('bPrev').disabled = cur === 1;
   const lock = !!PAGES[cur].quiz && !solved;
   $('bNext').disabled = lock || cur === N; $('bNext').title = lock ? 'Jawab soalnya dulu ya!' : 'Halaman berikutnya';
+  $('fPrev').disabled = cur === 1;
+  $('fNext').disabled = lock || cur === N; $('fNext').title = $('bNext').title;
 }
 $('bNext').addEventListener('click', next);
 $('bPrev').addEventListener('click', prev);
+$('fNext').addEventListener('click', next);
+$('fPrev').addEventListener('click', prev);
 const sndUI = () => { $('bSnd').querySelector('.w').style.display = sound ? '' : 'none'; $('bSnd').querySelector('.x').style.display = sound ? 'none' : ''; $('bSnd').setAttribute('aria-pressed', sound); try { localStorage.setItem('pancaindra-suara', sound ? '1' : '0'); } catch {} };
 $('bSnd').addEventListener('click', () => { sound = !sound; if (!sound) { stopRiddle(); live.forEach(a => a.pause()); live.clear(); } sndUI(); knock(.4); });
 sndUI();
@@ -417,11 +421,11 @@ let sw = null;
 view.addEventListener('touchstart', e => { sw = e.touches.length === 1 && !e.target.closest('.drag') ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true });
 view.addEventListener('touchend', e => { if (!sw) return; const d = e.changedTouches[0].clientX - sw[0], v = e.changedTouches[0].clientY - sw[1]; sw = null; if (Math.abs(d) > 70 && Math.abs(d) > 2 * Math.abs(v)) d < 0 ? next() : prev(); }, { passive: true });
 const fit = () => {
-  const port = matchMedia('(orientation:portrait) and (max-width:900px)').matches, W = $('main').clientWidth || innerWidth, H = innerHeight - $('bar').offsetHeight;
-  k = port ? W / 2000 : Math.min(W / 2000, H / 1125);
+  const W = $('main').clientWidth || innerWidth, H = $('main').clientHeight || innerHeight;
+  k = Math.min(W / 2000, H / 1125);
   view.style.width = 2000 * k + 'px'; view.style.height = 1125 * k + 'px'; stage.style.transform = `scale(${k})`;
 };
-addEventListener('resize', fit); fit();
+addEventListener('resize', fit); addEventListener('orientationchange', () => setTimeout(fit, 100)); fit();
 const fromHash = () => +(/^#hal-(\d+)$/.exec(location.hash) || [])[1] || 1;
 addEventListener('hashchange', () => go(fromHash()));
 go(fromHash(), true);

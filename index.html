@@ -4,11 +4,15 @@
 <meta charset="utf-8">
 <title>Bahan Ajar Pancaindra</title>
 <meta name="claude:search" content="Bahan ajar interaktif pancaindra untuk siswa SD dalam bahasa Indonesia. Siswa menjelajah mata, telinga, hidung, lidah, dan kulit bersama Owi si burung hantu dan Made lewat papan petunjuk, menandai bagian penting dengan coretan krayon, lalu mengerjakan 5 soal kuis: susun huruf, tebak gambar, tebak suara, pilihan ganda, dan seret benda. Tampilan buku cerita bergambar 39 halaman.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main id="main"><div id="view"><div id="stage"></div></div></main>
+<main id="main">
+  <div id="view"><div id="stage"></div></div>
+  <button class="fnav" id="fPrev" aria-label="Halaman sebelumnya" title="Halaman sebelumnya"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <button class="fnav" id="fNext" aria-label="Halaman berikutnya" title="Halaman berikutnya"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+</main>
 <section id="read" aria-label="Teks halaman"><h2 id="rh"></h2><div id="rt"></div><div id="acts"></div></section>
 <div id="live" class="sr" aria-live="polite"></div>
 <nav id="bar" aria-label="Kendali halaman">
