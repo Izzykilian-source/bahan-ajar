@@ -421,8 +421,9 @@ let sw = null;
 view.addEventListener('touchstart', e => { sw = e.touches.length === 1 && !e.target.closest('.drag') ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true });
 view.addEventListener('touchend', e => { if (!sw) return; const d = e.changedTouches[0].clientX - sw[0], v = e.changedTouches[0].clientY - sw[1]; sw = null; if (Math.abs(d) > 70 && Math.abs(d) > 2 * Math.abs(v)) d < 0 ? next() : prev(); }, { passive: true });
 const fit = () => {
+  const port = matchMedia('(orientation:portrait) and (max-width:900px)').matches;
   const W = $('main').clientWidth || innerWidth, H = $('main').clientHeight || innerHeight;
-  k = Math.min(W / 2000, H / 1125);
+  k = port ? W / 2000 : Math.min(W / 2000, H / 1125);
   view.style.width = 2000 * k + 'px'; view.style.height = 1125 * k + 'px'; stage.style.transform = `scale(${k})`;
 };
 addEventListener('resize', fit); addEventListener('orientationchange', () => setTimeout(fit, 100)); fit();
